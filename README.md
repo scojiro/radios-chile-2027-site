@@ -1,6 +1,6 @@
 # radios-chile-2027-site
 
-Sitio web estático de **Radios Chile 2027**, app de radio online chilena para Android y Windows con diseño «Onda Austral».
+Sitio web estático de **Radios Chile 2027**, app de radio online chilena para Android y Windows.
 
 - `index.html`: sitio completo y autocontenido (HTML + CSS + JS en un solo archivo, sin dependencias externas). Incluye modo claro/oscuro persistente, navegación sticky, funciones, capturas reales, «Así de fácil» con las 16 regiones, disponibilidad en Android y Windows, política de privacidad, estado/descarga y contacto.
 - `capturas/radio-home.webp` y `capturas/radio-playing.webp`: capturas reales de la app en Android, optimizadas a 720 px de ancho.
