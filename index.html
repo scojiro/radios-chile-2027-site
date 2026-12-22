@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radios Chile 2027 — Radio online chilena para Android y Windows</title>
+  <meta name="description" content="Radios Chile 2027: reproductor de radio online chilena para Android y Windows con diseño Onda Austral. Más de 500 emisoras vía Radio Browser, mapa SVG de las 16 regiones, timeshift de 15 MB, HLS, sleep timer y salud de emisoras. En desarrollo; Google Play próximamente.">
+  <meta name="author" content="scojiro">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a2038">
+  <link rel="canonical" href="https://scojiro.github.io/radios-chile-2027-site/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230a2038'/%3E%3Cpath d='M9 27c7.5-13 14.5-13 22 0s14.5 13 22 0' fill='none' stroke='%23f4a261' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M9 40c7.5-13 14.5-13 22 0s14.5 13 22 0' fill='none' stroke='%235fdcf0' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="Radios Chile 2027">
+  <meta property="og:title" content="Radios Chile 2027 — Radio online chilena para Android y Windows">
+  <meta property="og:description" content="Más de 500 emisoras chilenas vía Radio Browser, mapa SVG de las 16 regiones, timeshift de 15 MB, HLS, sleep timer y diseño Onda Austral. En desarrollo; Google Play próximamente.">
+  <meta property="og:url" content="https://scojiro.github.io/radios-chile-2027-site/">
+  <meta property="og:image" content="https://scojiro.github.io/radios-chile-2027-site/capturas/og-radios-chile-2027.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Radios Chile 2027: diseño Onda Austral, 500+ emisoras, 16 regiones, en desarrollo. Dos capturas de la app en Android.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Radios Chile 2027 — Radio online chilena para Android y Windows">
+  <meta name="twitter:description" content="Más de 500 emisoras chilenas, mapa SVG de las 16 regiones, timeshift de 15 MB, HLS y sleep timer. En desarrollo; Google Play próximamente.">
+  <meta name="twitter:image" content="https://scojiro.github.io/radios-chile-2027-site/capturas/og-radios-chile-2027.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://scojiro.github.io/radios-chile-2027-site/#web",
+        "url": "https://scojiro.github.io/radios-chile-2027-site/",
+        "name": "Radios Chile 2027",
+        "inLanguage": "es-CL",
+        "description": "Sitio oficial de Radios Chile 2027, reproductor de radio online chilena para Android y Windows."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://scojiro.github.io/radios-chile-2027-site/#app",
+        "name": "Radios Chile 2027",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Android, Windows",
+        "softwareVersion": "1.0.0",
+        "creativeWorkStatus": "InDevelopment",
+        "url": "https://scojiro.github.io/radios-chile-2027-site/",
+        "sameAs": ["https://github.com/scojiro/radios-chile-2027"],
+        "image": "https://scojiro.github.io/radios-chile-2027-site/capturas/og-radios-chile-2027.jpg",
+        "description": "Reproductor de radio online chilena con más de 500 emisoras vía Radio Browser, mapa SVG de las 16 regiones, favoritas, timeshift de 15 MB en Android, sleep timer nativo, HLS y diseño Onda Austral.",
+        "author": { "@type": "Person", "name": "scojiro" },
+        "featureList": [
+          "Más de 500 emisoras chilenas vía Radio Browser",
+          "Mapa SVG offline de las 16 regiones de Chile",
+          "Búsqueda, favoritas y recientes",
+          "Reproducción en segundo plano con notificación multimedia en Android",
+          "Timeshift de 15 MB con pausa, ±30 s y Volver a en vivo",
+          "Sleep timer nativo en Android",
+          "HLS, listas M3U/PLS y reconexión con backoff",
+          "Salud de emisoras con caché local"
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem('tema');
+      if (t !== 'claro' && t !== 'oscuro') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+      }
+      if (t === 'oscuro') document.documentElement.setAttribute('data-tema', 'oscuro');
+    } catch (e) {}
+  })();
+  </script>
+
+  <style>
+    /* ===== Onda Austral: azul austral, cobre y cian ===== */
+    :root {
+      --fondo: #eef4fa;
+      --fondo-degrade: radial-gradient(1100px 520px at 85% -5%, rgba(10, 125, 145, .10), transparent 60%),
+                       radial-gradient(900px 480px at 0% 10%, rgba(181, 85, 26, .08), transparent 60%);
+      --superficie: #ffffff;
+      --superficie-2: #f5f9fd;
+      --texto: #0c1c2c;
+      --titulo: #0d2a47;
+      --suave: #445b72;
+      --borde: #d2e0ec;
+      --borde-fuerte: #b9cddf;
+      --enlace: #a34a12;
+      --cian: #0a7d91;
+      --cobre: #b5551a;
+      --foco: #0a6f83;
+      --chip-bg: #e1f3f7;
+      --chip-texto: #075a69;
+      --cobre-suave: #fcefe4;
+      --nota-bg: #eef7fa;
+      --nota-borde: #0a7d91;
+      --tabla-cabeza: #eef4fa;
+      --codigo-bg: #e7eff7;
+      --ico-bg: linear-gradient(140deg, #fbe7d6, #dcf3f8);
+      --nav-bg: rgba(255, 255, 255, .92);
+      --sombra: 0 1px 2px rgba(8, 24, 42, .05), 0 14px 34px rgba(8, 24, 42, .06);
+      --sombra-tarjeta: 0 12px 26px rgba(8, 24, 42, .10);
+      --oscuro: #061320;
+      --hero-texto: #eef6fd;
+      --hero-suave: #aec6dc;
+      color-scheme: light;
+    }
+    html[data-tema="oscuro"] {
+      --fondo: #06111d;
+      --fondo-degrade: radial-gradient(1100px 520px at 85% -5%, rgba(95, 220, 240, .10), transparent 60%),
+                       radial-gradient(900px 480px at 0% 10%, rgba(244, 162, 97, .08), transparent 60%);
+      --superficie: #0c1d31;
+      --superficie-2: #10253d;
+      --texto: #e8f1fa;
+      --titulo: #f1f7fd;
+      --suave: #a9bfd5;
+      --borde: #1d3b58;
+      --borde-fuerte: #2a5074;
+      --enlace: #f4a261;
+      --cian: #5fdcf0;
+      --cobre: #f4a261;
+      --foco: #7fe6f5;
+      --chip-bg: #0d3348;
+      --chip-texto: #93e9f4;
+      --cobre-suave: #2a1c12;
+      --nota-bg: #0b2a3c;
+      --nota-borde: #5fdcf0;
+      --tabla-cabeza: #10263e;
+      --codigo-bg: #0a2036;
+      --ico-bg: linear-gradient(140deg, rgba(244, 162, 97, .18), rgba(95, 220, 240, .15));
+      --nav-bg: rgba(7, 21, 36, .9);
+      --sombra: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 18px 40px rgba(0, 0, 0, .35);
+      --sombra-tarjeta: 0 16px 30px rgba(0, 0, 0, .35);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--fondo);
+      background-image: var(--fondo-degrade);
+      background-attachment: fixed;
+      color: var(--texto);
+      line-height: 1.65;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    img, svg { max-width: 100%; }
+    a { color: var(--enlace); }
+    :focus-visible {
+      outline: 3px solid var(--foco);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+    .hero :focus-visible, .pie :focus-visible { outline-color: #8eeaf6; }
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0; border: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .saltar {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      background: #0a2038;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 0 0 12px 0;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .saltar:focus { left: 0; }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--hero-texto);
+      padding: clamp(52px, 8vw, 96px) 20px clamp(60px, 8vw, 100px);
+      background:
+        radial-gradient(820px 460px at 86% 14%, rgba(95, 220, 240, .22), transparent 62%),
+        radial-gradient(720px 500px at 6% 0%, rgba(244, 162, 97, .22), transparent 62%),
+        linear-gradient(158deg, #0b2340 0%, #071829 50%, #050f1b 100%);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1.4px);
+      background-size: 28px 28px;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .8), transparent 78%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .8), transparent 78%);
+      opacity: .55;
+    }
+    .hero-ondas {
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      width: 100%;
+      height: clamp(110px, 17vw, 210px);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .hero-in {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+      gap: clamp(28px, 5vw, 60px);
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 14px;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: #8fe6f2;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 22px; height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #f4a261, #5fdcf0);
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.5rem, 7vw, 4.25rem);
+      line-height: 1.02;
+      letter-spacing: -.03em;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(100deg, #f6ad72 0%, #f4a261 38%, #6fe0f1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lema {
+      margin: 0 0 12px;
+      font-size: clamp(1.12rem, 2.1vw, 1.4rem);
+      font-weight: 650;
+      line-height: 1.35;
+      color: #e3effa;
+      max-width: 30ch;
+    }
+    .hero-desc {
+      margin: 0 0 26px;
+      max-width: 56ch;
+      color: var(--hero-suave);
+      font-size: 1.02rem;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-size: .96rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease, color .16s ease;
+    }
+    .boton svg { flex-shrink: 0; }
+    .boton-primario {
+      background: linear-gradient(135deg, #f6ad72, #f4a261 55%, #f8bd8b);
+      color: #1c0f05;
+      box-shadow: 0 10px 26px rgba(244, 162, 97, .28);
+    }
+    .boton-primario:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(244, 162, 97, .4);
+    }
+    .boton-ghost {
+      background: rgba(255, 255, 255, .05);
+      border-color: rgba(255, 255, 255, .26);
+      color: #f1f7fd;
+    }
+    .boton-ghost:hover {
+      background: rgba(255, 255, 255, .12);
+      border-color: rgba(143, 230, 242, .65);
+      transform: translateY(-2px);
+    }
+    .boton-sec {
+      background: var(--superficie-2);
+      border-color: var(--borde-fuerte);
+      color: var(--titulo);
+      min-height: 42px;
+      padding: 9px 16px;
+      font-size: .9rem;
+    }
+    .boton-sec:hover {
+      border-color: var(--cian);
+      color: var(--enlace);
+      transform: translateY(-2px);
+    }
+    .hero-estado {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      padding: 7px 14px 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      background: rgba(4, 14, 26, .5);
+      color: #cfe1f2;
+      font-size: .86rem;
+      font-weight: 600;
+    }
+    .punto-vivo {
+      position: relative;
+      width: 9px; height: 9px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #ff8a5c;
+      box-shadow: 0 0 0 4px rgba(255, 138, 92, .18);
+      animation: latido 2.2s ease-in-out infinite;
+    }
+    @keyframes latido {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(255, 138, 92, .16); }
+      50% { box-shadow: 0 0 0 7px rgba(255, 138, 92, .04); }
+    }
+
+    /* Dial decorativo del hero */
+    .dial {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      margin-left: auto;
+      padding: 24px 24px 20px;
+      border-radius: 30px;
+      border: 1px solid rgba(120, 215, 235, .24);
+      background:
+        radial-gradient(340px 190px at 100% 0%, rgba(244, 162, 97, .20), transparent 70%),
+        radial-gradient(300px 200px at 0% 100%, rgba(95, 220, 240, .16), transparent 70%),
+        linear-gradient(155deg, rgba(19, 50, 82, .94), rgba(7, 22, 38, .97));
+      box-shadow: 0 34px 80px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .09);
+    }
+    .dial::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(140deg, rgba(244, 162, 97, .55), transparent 34%, transparent 66%, rgba(95, 220, 240, .5));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .dial-cab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .dial-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 138, 92, .5);
+      background: rgba(255, 138, 92, .1);
+      color: #ffb08c;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+    }
+    .dial-live::before {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #ff8a5c;
+    }
+    .dial-src {
+      color: #7f9bb6;
+      font-size: .72rem;
+      letter-spacing: .04em;
+    }
+    .dial-freq {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 0;
+      font-size: clamp(3.1rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.03em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+    .dial-freq span {
+      font-size: .95rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: #6fe0f1;
+    }
+    .dial-nombre {
+      margin: 8px 0 18px;
+      color: #a9c2d9;
+      font-size: .9rem;
+    }
+    .dial-onda {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 62px;
+      padding: 0 2px;
+      margin-bottom: 18px;
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+    }
+    .dial-onda span {
+      flex: 1 1 0;
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(to top, rgba(95, 220, 240, .28), #5fdcf0 55%, #f4a261);
+      transform-origin: center;
+      transform: scaleY(var(--h));
+      animation: onda 1.15s ease-in-out infinite alternate;
+      animation-delay: var(--d);
+      opacity: .92;
+    }
+    .dial-onda span:nth-child(3n) { background: linear-gradient(to top, rgba(244, 162, 97, .25), #f4a261 60%, #ffd2ab); }
+    @keyframes onda {
+      from { transform: scaleY(calc(var(--h) * .45)); }
+      to { transform: scaleY(var(--h)); }
+    }
+    .dial-mandos {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .dial-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(255, 255, 255, .05);
+      color: #d9e8f6;
+      font-size: .8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .dial-play {
+      display: grid;
+      place-items: center;
+      width: 64px; height: 64px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(140deg, #f8b47c, #ee8a4c);
+      box-shadow: 0 12px 30px rgba(238, 138, 76, .42), inset 0 1px 0 rgba(255, 255, 255, .4);
+    }
+    .dial-play::before {
+      content: "";
+      width: 18px; height: 20px;
+      border-left: 6px solid #1c0f05;
+      border-right: 6px solid #1c0f05;
+    }
+    .dial-pie {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 13px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      color: #8fa9c2;
+      font-size: .76rem;
+      font-weight: 600;
+    }
+    .dial-pie .vivo {
+      color: #f4a261;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(244, 162, 97, .12);
+      border: 1px solid rgba(244, 162, 97, .32);
+      white-space: nowrap;
+    }
+
+    /* ===== Navegación sticky ===== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      -webkit-backdrop-filter: blur(14px) saturate(1.25);
+      backdrop-filter: blur(14px) saturate(1.25);
+      border-bottom: 1px solid var(--borde);
+    }
+    .nav-in {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+    }
+    .marca {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+      color: var(--titulo);
+      font-weight: 800;
+      font-size: .98rem;
+      letter-spacing: -.01em;
+      text-decoration: none;
+      white-space: nowrap;
+      min-height: 42px;
+      padding: 0 4px;
+      border-radius: 10px;
+    }
+    .marca svg { width: 30px; height: 30px; flex-shrink: 0; display: block; }
+    .nav ul {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+      margin: 0 auto 0 6px;
+      padding: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .nav ul::-webkit-scrollbar { display: none; }
+    .nav a.nav-link {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      color: var(--suave);
+      font-size: .92rem;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color .15s ease, color .15s ease;
+    }
+    .nav a.nav-link:hover { color: var(--titulo); background: var(--superficie-2); }
+    .nav a.nav-link[aria-current="true"] {
+      color: var(--enlace);
+      background: var(--chip-bg);
+    }
+    #boton-tema {
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      width: 42px; height: 42px;
+      padding: 0;
+      border: 1px solid var(--borde);
+      border-radius: 999px;
+      background: var(--superficie);
+      color: var(--suave);
+      cursor: pointer;
+      transition: color .15s ease, border-color .15s ease, transform .12s ease, background-color .15s ease;
+    }
+    #boton-tema:hover { color: var(--titulo); border-color: var(--cian); background: var(--superficie-2); }
+    #boton-tema:active { transform: scale(.94); }
+    #boton-tema svg { display: block; }
+    .icono-sol { display: none; }
+    html[data-tema="oscuro"] .icono-luna { display: none; }
+    html[data-tema="oscuro"] .icono-sol { display: block; }
+
+    /* ===== Estructura ===== */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px 64px;
+    }
+    .seccion {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 26px;
+      padding: clamp(24px, 4.2vw, 46px);
+      margin: 26px 0;
+      box-shadow: var(--sombra);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
+      color: var(--enlace);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .kicker::before {
+      content: "";
+      width: 18px; height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+    h2 {
+      margin: 0 0 14px;
+      color: var(--titulo);
+      font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+    }
+    h3 {
+      margin: 26px 0 8px;
+      color: var(--titulo);
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+    h4 {
+      margin: 18px 0 6px;
+      color: var(--suave);
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    p { margin: 0 0 12px; }
+    .intro { max-width: 70ch; color: var(--suave); margin-bottom: 6px; }
+    .meta { font-size: .86rem; color: var(--suave); }
+    .mt14 { margin-top: 14px; }
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--codigo-bg);
+      color: var(--texto);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: .86em;
+      overflow-wrap: anywhere;
+    }
+    .nota {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--nota-borde);
+      background: var(--nota-bg);
+      color: var(--texto);
+      font-size: .95rem;
+    }
+    .nota p:last-child, .nota ul:last-child { margin-bottom: 0; }
+    .nota ul { margin: 6px 0 0; padding-left: 20px; }
+    .nota li { margin: 4px 0; }
+
+    /* ===== Tarjetas de funciones ===== */
+    .rejilla {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .tarjeta {
+      display: flex;
+      flex-direction: column;
+      background: var(--superficie-2);
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      padding: 20px 20px 18px;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .tarjeta:hover {
+      transform: translateY(-3px);
+      border-color: var(--cian);
+      box-shadow: var(--sombra-tarjeta);
+    }
+    .tarjeta-cab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ico {
+      display: grid;
+      place-items: center;
+      width: 42px; height: 42px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid var(--borde);
+      background: var(--ico-bg);
+      color: var(--enlace);
+    }
+    .ico svg { width: 22px; height: 22px; display: block; }
+    .mini {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: var(--chip-bg);
+      color: var(--chip-texto);
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .tarjeta h3 { margin: 0 0 6px; font-size: 1.04rem; }
+    .tarjeta p { margin: 0; color: var(--suave); font-size: .94rem; line-height: 1.58; }
+    .tarjeta strong { color: var(--texto); font-weight: 650; }
+
+    /* ===== Capturas ===== */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 840px;
+      margin: 24px auto 0;
+    }
+    .galeria figure { margin: 0; }
+    .galeria a {
+      display: block;
+      border-radius: 18px;
+      text-decoration: none;
+      transition: transform .18s ease;
+    }
+    .galeria a:hover { transform: translateY(-3px); }
+    .galeria img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      border: 1px solid var(--borde-fuerte);
+      background: #071626;
+      box-shadow: 0 18px 40px rgba(4, 16, 30, .28);
+    }
+    html[data-tema="oscuro"] .galeria img { box-shadow: 0 18px 44px rgba(0, 0, 0, .55), 0 0 0 1px rgba(95, 220, 240, .08); }
+    .galeria figcaption {
+      margin-top: 10px;
+      color: var(--suave);
+      font-size: .88rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .galeria figcaption strong { color: var(--titulo); }
+
+    /* ===== Cómo funciona / regiones ===== */
+    .pasos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+      margin: 22px 0 8px;
+      padding: 0;
+      list-style: none;
+    }
+    .paso {
+      position: relative;
+      padding: 18px 18px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--borde);
+      background: var(--superficie-2);
+    }
+    .paso .num {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: var(--enlace);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .paso h3 { margin: 0 0 6px; font-size: 1rem; }
+    .paso p { margin: 0; color: var(--suave); font-size: .9rem; line-height: 1.56; }
+    .sub { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--borde); }
+    .regiones {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 8px;
+      margin: 14px 0 10px;
+      padding: 0;
+      list-style: none;
+      counter-reset: region;
+    }
+    .regiones li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--borde);
+      background: var(--superficie-2);
+      font-size: .93rem;
+      font-weight: 600;
+      color: var(--texto);
+    }
+    .regiones .n {
+      flex-shrink: 0;
+      min-width: 24px;
+      color: var(--enlace);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: .76rem;
+      font-weight: 700;
+    }
+    .tabla-wrap {
+      margin: 14px 0 8px;
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      overflow-x: auto;
+      background: var(--superficie);
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      font-size: .93rem;
+      line-height: 1.5;
+    }
+    caption {
+      text-align: left;
+      padding: 12px 14px 4px;
+      color: var(--suave);
+      font-size: .84rem;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--borde);
+    }
+    thead th {
+      background: var(--tabla-cabeza);
+      color: var(--titulo);
+      font-size: .8rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    tbody th {
+      color: var(--titulo);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    td { color: var(--texto); }
+    td code { white-space: nowrap; overflow-wrap: normal; }
+    td .si { color: var(--chip-texto); font-weight: 700; }
+    td .no { color: var(--suave); }
+
+    /* ===== Privacidad ===== */
+    .privacidad h3 { margin-top: 28px; }
+    .privacidad ul { margin: 0 0 12px; padding-left: 22px; }
+    .privacidad li { margin: 6px 0; }
+    .privacidad li::marker { color: var(--enlace); }
+
+    /* ===== Estado y descarga ===== */
+    .planes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .plan {
+      display: flex;
+      flex-direction: column;
+      padding: 22px 20px 20px;
+      border-radius: 20px;
+      border: 1px solid var(--borde);
+      background: var(--superficie-2);
+    }
+    .plan-cab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .plan-cab h3 { margin: 0; font-size: 1.08rem; }
+    .plan-cab .ico { width: 38px; height: 38px; border-radius: 11px; margin-right: 2px; }
+    .plan-cab .ico svg { width: 20px; height: 20px; }
+    .pill {
+      margin-left: auto;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .03em;
+      text-align: center;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .pill-ok { background: var(--chip-bg); color: var(--chip-texto); }
+    .pill-dev { background: var(--cobre-suave); color: var(--enlace); }
+    .plan p { color: var(--suave); font-size: .94rem; }
+    .plan .meta { margin-bottom: 14px; }
+    .plan .boton { margin-top: auto; margin-bottom: 0; align-self: flex-start; }
+
+    details.probado {
+      margin-top: 18px;
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      background: var(--superficie-2);
+    }
+    details.probado summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      min-height: 48px;
+      cursor: pointer;
+      list-style: none;
+      color: var(--titulo);
+      font-weight: 700;
+      font-size: .96rem;
+      user-select: none;
+      border-radius: 16px;
+    }
+    details.probado summary::-webkit-details-marker { display: none; }
+    details.probado summary::after {
+      content: "▸";
+      margin-left: auto;
+      color: var(--suave);
+      transition: transform .15s ease;
+    }
+    details.probado[open] summary::after { transform: rotate(90deg); }
+    details.probado[open] summary { border-bottom: 1px solid var(--borde); border-radius: 16px 16px 0 0; }
+    details.probado summary:hover { color: var(--enlace); }
+    details.probado .contenido { padding: 12px 20px 18px; }
+    details.probado ul { margin: 0; padding-left: 22px; }
+    details.probado li { margin: 6px 0; font-size: .94rem; }
+    details.probado li::marker { color: var(--enlace); }
+
+    /* ===== Contacto ===== */
+    .contacto-rejilla {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin: 20px 0 6px;
+    }
+    .contacto-caja {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--borde);
+      background: var(--superficie-2);
+      color: var(--texto);
+      text-decoration: none;
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .contacto-caja:hover {
+      transform: translateY(-2px);
+      border-color: var(--cian);
+      box-shadow: var(--sombra-tarjeta);
+    }
+    .contacto-caja .ico { width: 46px; height: 46px; }
+    .contacto-caja strong { display: block; color: var(--titulo); font-size: .95rem; }
+    .contacto-caja .dato {
+      display: block;
+      color: var(--enlace);
+      font-weight: 650;
+      font-size: .93rem;
+      overflow-wrap: anywhere;
+    }
+    .contacto-caja .meta { display: block; font-size: .82rem; }
+
+    /* ===== Pie ===== */
+    .pie {
+      background: #061320;
+      color: #b6cade;
+      padding: 34px 20px 30px;
+      font-size: .88rem;
+      border-top: 1px solid rgba(95, 220, 240, .18);
+    }
+    .pie-in {
+      max-width: 1080px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 32px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .pie-in p { margin: 0 0 6px; max-width: 62ch; }
+    .pie-marca {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: -.01em;
+    }
+    .pie a { color: #8ee6f2; text-decoration: underline; text-underline-offset: 3px; padding: 2px 0; }
+    .pie a:hover { color: #ffffff; }
+    .pie-enlaces {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .pie-enlaces a { text-decoration: none; font-weight: 600; }
+    .pie-enlaces a:hover { text-decoration: underline; }
+    .pie-nota {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      color: #8fa8c0;
+      font-size: .8rem;
+      line-height: 1.6;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .hero-in { grid-template-columns: 1fr; }
+      .dial { margin: 6px auto 0; max-width: 470px; }
+      .lema { max-width: 36ch; }
+    }
+    @media (max-width: 720px) {
+      html { scroll-padding-top: 116px; }
+      body { font-size: 16.5px; }
+      main { padding: 6px 14px 48px; }
+      .seccion { border-radius: 22px; margin: 18px 0; }
+      .nav-in { flex-wrap: wrap; row-gap: 0; padding: 6px 12px 3px; }
+      .marca { margin-right: auto; }
+      .nav ul { order: 3; flex-basis: 100%; margin: 0; padding: 1px 0 3px; }
+      .nav a.nav-link { padding: 8px 12px; font-size: .9rem; }
+      .galeria { max-width: 520px; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding-left: 18px; padding-right: 18px; }
+      .hero-cta .boton { flex: 1 1 100%; }
+      .dial { padding: 20px 18px 16px; border-radius: 24px; }
+      .dial-freq { font-size: 3rem; }
+      .galeria { grid-template-columns: 1fr; max-width: 330px; gap: 24px; }
+      .planes, .contacto-rejilla, .rejilla { grid-template-columns: 1fr; }
+      .plan-cab { flex-wrap: wrap; }
+      .pill { margin-left: 0; }
+      .seccion { padding: 22px 18px; }
+      .pie-in { flex-direction: column; }
+    }
+
+    /* ===== Movimiento reducido ===== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .dial-onda span { transform: scaleY(var(--h)); }
+      .tarjeta:hover, .galeria a:hover, .boton:hover, .boton-sec:hover, .contacto-caja:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="hero" id="inicio">
+    <svg class="hero-ondas" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 130 C 160 50, 300 200, 500 125 S 840 35, 1040 115 S 1300 195, 1440 95" fill="none" stroke="rgba(95,220,240,.30)" stroke-width="2"/>
+      <path d="M0 165 C 170 90, 330 225, 540 160 S 880 75, 1080 150 S 1330 215, 1440 140" fill="none" stroke="rgba(244,162,97,.26)" stroke-width="2"/>
+      <path d="M0 195 C 200 140, 380 240, 600 195 S 920 120, 1120 180 S 1350 235, 1440 190" fill="none" stroke="rgba(95,220,240,.16)" stroke-width="2"/>
+    </svg>
+
+    <div class="hero-in">
+      <div class="hero-texto">
+        <p class="eyebrow">Reproductor de radio online chilena</p>
+        <h1>Radios Chile <span class="grad">2027</span></h1>
+        <p class="lema">Toda la radio chilena, de Arica a Punta Arenas, con diseño Onda Austral.</p>
+        <p class="hero-desc">Más de 500 emisoras vía Radio Browser, mapa SVG de las 16 regiones, favoritas,
+          timeshift de 15&nbsp;MB, sleep timer y reproducción en segundo plano. Para Android y Windows.</p>
+        <div class="hero-cta">
+          <a class="boton boton-primario" href="#funciones">
+            Ver funciones
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="boton boton-ghost" href="https://github.com/scojiro/radios-chile-2027" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+            Código en GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+        </div>
+        <p class="hero-estado"><span class="punto-vivo" aria-hidden="true"></span> En desarrollo · Google Play próximamente</p>
+      </div>
+
+      <div class="dial" aria-hidden="true">
+        <div class="dial-cab">
+          <span class="dial-live">EN VIVO · NACIONAL</span>
+          <span class="dial-src">Radio Browser</span>
+        </div>
+        <p class="dial-freq">106.1 <span>FM</span></p>
+        <p class="dial-nombre">106.1 Exitos San Vicente · Nacional</p>
+        <div class="dial-onda">
+          <span style="--h:.34;--d:-.1s"></span><span style="--h:.58;--d:-.5s"></span><span style="--h:.42;--d:-.8s"></span><span style="--h:.72;--d:-.3s"></span><span style="--h:.5;--d:-.9s"></span><span style="--h:.88;--d:-.6s"></span><span style="--h:.6;--d:-.2s"></span><span style="--h:.96;--d:-.7s"></span><span style="--h:.46;--d:-.4s"></span><span style="--h:.76;--d:-1s"></span><span style="--h:.56;--d:-.15s"></span><span style="--h:.92;--d:-.65s"></span><span style="--h:.66;--d:-.35s"></span><span style="--h:1;--d:-.85s"></span><span style="--h:.52;--d:-.25s"></span><span style="--h:.82;--d:-.75s"></span><span style="--h:.62;--d:-.05s"></span><span style="--h:.94;--d:-.55s"></span><span style="--h:.44;--d:-.95s"></span><span style="--h:.74;--d:-.45s"></span><span style="--h:.58;--d:-.18s"></span><span style="--h:.9;--d:-.62s"></span><span style="--h:.5;--d:-.32s"></span><span style="--h:.7;--d:-.82s"></span><span style="--h:.38;--d:-.22s"></span><span style="--h:.64;--d:-.72s"></span><span style="--h:.46;--d:-.12s"></span><span style="--h:.8;--d:-.52s"></span><span style="--h:.54;--d:-.92s"></span><span style="--h:.68;--d:-.42s"></span>
+        </div>
+        <div class="dial-mandos">
+          <span class="dial-btn">−30 s</span>
+          <span class="dial-play"></span>
+          <span class="dial-btn">+30 s</span>
+        </div>
+        <div class="dial-pie">
+          <span>Timeshift · buffer de 15 MB</span>
+          <span class="vivo">Volver a en vivo</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Secciones del sitio">
+    <div class="nav-in">
+      <a class="marca" href="#inicio" aria-label="Radios Chile 2027, volver al inicio">
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="15" fill="#0a2038"/>
+          <path d="M9 27c7.5-13 14.5-13 22 0s14.5 13 22 0" fill="none" stroke="#f4a261" stroke-width="6" stroke-linecap="round"/>
+          <path d="M9 40c7.5-13 14.5-13 22 0s14.5 13 22 0" fill="none" stroke="#5fdcf0" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <span class="marca-txt">Radios Chile <span style="color:var(--enlace)">2027</span></span>
+      </a>
+      <ul>
+        <li><a class="nav-link" href="#funciones">Funciones</a></li>
+        <li><a class="nav-link" href="#capturas">Capturas</a></li>
+        <li><a class="nav-link" href="#regiones">Regiones</a></li>
+        <li><a class="nav-link" href="#privacidad">Privacidad</a></li>
+        <li><a class="nav-link" href="#estado">Estado</a></li>
+        <li><a class="nav-link" href="#contacto">Contacto</a></li>
+      </ul>
+      <button id="boton-tema" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro">
+        <span class="icono-luna"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        <span class="icono-sol"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="contenido">
+
+    <!-- ===== FUNCIONES ===== -->
+    <section class="seccion" id="funciones" aria-labelledby="t-funciones">
+      <p class="kicker">Funcionalidades</p>
+      <h2 id="t-funciones">Radio chilena completa, con detalles que se notan</h2>
+      <p class="intro">Radios Chile 2027 reúne el catálogo público de Radio Browser, lo ordena en las
+        16 regiones del país y lo convierte en un reproductor cuidado: diseño Onda Austral, controles
+        de timeshift, reproducción en segundo plano y avisos claros cuando una señal falla.</p>
+
+      <div class="rejilla">
+        <article class="tarjeta">
+          <div class="tarjeta-cab">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg></span>
+          </div>
+          <h3>Más de 500 emisoras en vivo</h3>
+          <p>Catálogo en vivo desde <strong>Radio Browser</strong> con caché local de 6 horas,
+            deduplicación por URL y un catálogo curado de 59 emisoras de contingencia para cuando no hay red.</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cab">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+          </div>
+          <h3>Mapa real de las 16 regiones</h3>
+          <p>Mapa SVG <strong>offline</strong> de Chile (Natural Earth) con las 16 regiones, de Arica a
+            Magallanes. Hover y selección sincronizados con las tarjetas, tooltip, CTA para escuchar y botón «Todo Chile».</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cab">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+          </div>
+          <h3>Búsqueda, favoritas y recientes</h3>
+          <p>Filtra por región o busca por <strong>nombre, ciudad o frecuencia</strong>. Tus emisoras
+            favoritas y las escuchadas recientemente quedan guardadas en el dispositivo.</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cab">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span>
+            <span class="mini">Android</span>
+          </div>
+          <h3>Reproducción en segundo plano</h3>
+          <p>Servicio en primer plano con <strong>Media3/ExoPlayer</strong>, notificación multimedia,
+            controles en la pantalla de bloqueo, audio focus y pausa automática al desconectar los audífonos.</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cab">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v4l3 2"/></svg></span>
+            <span class="mini">Android</span>
+          </div>
+          <h3>Timeshift de 15 MB</h3>
+          <p>Pausa la radio y el buffer sigue grabando: <strong>−30 s / +30 s</strong>, micro-barra de avance
+            y «Volver a en vivo» también en la notificación. Reloj por bytes, alineación anti-ráfaga y hasta 5 reintentos con backoff.</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cab">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+            <span class="mini">Android</span>
+          </div>
+          <h3>Sleep timer nativo</h3>
+          <p>En Android el temporizador vive en el proceso de reproducción: sigue contando con la
+            <strong>pantalla apagada</strong> o la interfaz cerrada y detiene la radio al vencer. En Windows corre dentro de la app.</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cab">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+          </div>
+          <h3>HLS, M3U/PLS y reconexión</h3>
+          <p>Android reproduce <strong>HLS</strong> con ExoPlayer y resuelve listas M3U y PLS clásicas mediante
+            un proxy local; Windows usa hls.js. Si la señal se corta, la app reconecta con backoff exponencial.</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cab">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
+          </div>
+          <h3>Salud de emisoras</h3>
+          <p>Sondeo por lotes con comprobación previa de internet real. Un resultado sano se reutiliza
+            <strong>24 h</strong> y una caída <strong>6 h</strong>; dos fallos consecutivos ocultan la emisora del catálogo.</p>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cab">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H16a5 5 0 0 0 5-5c0-3.9-4-6.7-9-6.7z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8.5" r="1"/></svg></span>
+          </div>
+          <h3>Diseño Onda Austral</h3>
+          <p>Azul austral, cobre y cian en una misma interfaz responsive para móvil, tablet y escritorio,
+            con modo claro/oscuro y áreas seguras <strong>edge-to-edge</strong> en Android.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== CAPTURAS ===== -->
+    <section class="seccion" id="capturas" aria-labelledby="t-capturas">
+      <p class="kicker">Capturas reales</p>
+      <h2 id="t-capturas">Así se ve la app</h2>
+      <p class="intro">Dos pantallas del build local en una tablet Lenovo TB-X606F con Android 10:
+        el dial principal con el catálogo cargado y una emisora sonando en vivo.</p>
+      <div class="galeria">
+        <figure>
+          <a href="capturas/radio-home.webp" target="_blank" rel="noopener" aria-label="Ampliar captura del dial principal de Radios Chile 2027 (se abre en una pestaña nueva)">
+            <img src="capturas/radio-home.webp" width="720" height="1152"
+              alt="Dial principal de Radios Chile 2027: buscador, señal destacada 106.1 FM, filtros por región, lista de emisoras cargadas desde Radio Browser y barra inferior sin reproducción."
+              decoding="async">
+          </a>
+          <figcaption><strong>Dial principal.</strong> Buscador, señal destacada, filtros por región y las
+            emisoras cargadas desde Radio Browser.</figcaption>
+        </figure>
+        <figure>
+          <a href="capturas/radio-playing.webp" target="_blank" rel="noopener" aria-label="Ampliar captura de una emisora sonando en Radios Chile 2027 (se abre en una pestaña nueva)">
+            <img src="capturas/radio-playing.webp" width="720" height="1152"
+              alt="Radios Chile 2027 reproduciendo 106.1 FM: la señal aparece marcada «EN VIVO · NACIONAL», con la fila activa resaltada y el botón de pausa en el dial y en la barra inferior."
+              loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>En vivo.</strong> 106.1 FM sonando: la fila activa se resalta y los controles
+            quedan a la mano en el dial y en la barra inferior.</figcaption>
+        </figure>
+      </div>
+      <p class="meta mt14" style="text-align:center">Toca una captura para abrirla en tamaño completo (720 × 1152 px).</p>
+    </section>
+
+    <!-- ===== CÓMO FUNCIONA / REGIONES ===== -->
+    <section class="seccion" id="regiones" aria-labelledby="t-regiones">
+      <p class="kicker">Cómo funciona</p>
+      <h2 id="t-regiones">De Radio Browser a las 16 regiones</h2>
+      <p class="intro">Radios Chile 2027 no depende de un servidor propio de catálogo: toma las emisoras
+        chilenas del directorio comunitario Radio Browser, las ordena geográficamente y las reproduce
+        directamente desde la transmisión pública de cada emisora.</p>
+
+      <ol class="pasos">
+        <li class="paso">
+          <span class="num">01</span>
+          <h3>Catálogo y caché</h3>
+          <p>Consulta <code>all.api.radio-browser.info</code>, limpia URLs, detecta la frecuencia FM,
+            deduplica por URL conservando la mejor señal y guarda una caché local de 6 horas. Sin red,
+            usa la caché anterior o el catálogo curado de 59 emisoras.</p>
+        </li>
+        <li class="paso">
+          <span class="num">02</span>
+          <h3>Normalización regional</h3>
+          <p>Cada emisora se asigna a una de las 16 regiones mediante el código ISO, un diccionario de
+            nombres y etiquetas, coordenadas y la categoría «Nacional». El mapa SVG offline se ilumina
+            junto a las tarjetas.</p>
+        </li>
+        <li class="paso">
+          <span class="num">03</span>
+          <h3>Reproducción</h3>
+          <p>Android usa Media3/ExoPlayer dentro de un servicio de reproducción; Windows usa WebView2
+            con audio HTML y hls.js. MP3, AAC/AAC+ y HLS, además de listas M3U/PLS clásicas en Android.</p>
+        </li>
+        <li class="paso">
+          <span class="num">04</span>
+          <h3>Salud de emisoras</h3>
+          <p>Antes de sondear, la app comprueba internet real con <code>connectivitycheck.gstatic.com</code>.
+            Si una emisora falla dos veces seguidas, sea en el sondeo o al reproducir, se oculta del catálogo.</p>
+        </li>
+      </ol>
+
+      <h3 class="sub">16 regiones, de norte a sur</h3>
+      <p>El mapa y los filtros recorren Chile completo. Las emisoras que no tienen una región clara se
+        agrupan en <strong>Nacional</strong>.</p>
+      <ol class="regiones" aria-label="Las 16 regiones de Chile, ordenadas de norte a sur">
+        <li><span class="n" aria-hidden="true">01</span>Arica y Parinacota</li>
+        <li><span class="n" aria-hidden="true">02</span>Tarapacá</li>
+        <li><span class="n" aria-hidden="true">03</span>Antofagasta</li>
+        <li><span class="n" aria-hidden="true">04</span>Atacama</li>
+        <li><span class="n" aria-hidden="true">05</span>Coquimbo</li>
+        <li><span class="n" aria-hidden="true">06</span>Valparaíso</li>
+        <li><span class="n" aria-hidden="true">07</span>Metropolitana de Santiago</li>
+        <li><span class="n" aria-hidden="true">08</span>O'Higgins</li>
+        <li><span class="n" aria-hidden="true">09</span>Maule</li>
+        <li><span class="n" aria-hidden="true">10</span>Ñuble</li>
+        <li><span class="n" aria-hidden="true">11</span>Biobío</li>
+        <li><span class="n" aria-hidden="true">12</span>La Araucanía</li>
+        <li><span class="n" aria-hidden="true">13</span>Los Ríos</li>
+        <li><span class="n" aria-hidden="true">14</span>Los Lagos</li>
+        <li><span class="n" aria-hidden="true">15</span>Aysén del General Carlos Ibáñez del Campo</li>
+        <li><span class="n" aria-hidden="true">16</span>Magallanes y de la Antártica Chilena</li>
+      </ol>
+
+      <h3 class="sub">Android y Windows: mismo diseño, distinto motor</h3>
+      <div class="tabla-wrap" role="region" aria-label="Comparación de funciones entre Android y Windows" tabindex="0">
+        <table>
+          <caption>Lo que cambia según la plataforma</caption>
+          <thead>
+            <tr><th scope="col">Función</th><th scope="col">Android</th><th scope="col">Windows</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Motor de audio</th>
+              <td>Media3/ExoPlayer en un <code>MediaSessionService</code></td>
+              <td>WebView2 con audio HTML y hls.js</td>
+            </tr>
+            <tr>
+              <th scope="row">Segundo plano</th>
+              <td><span class="si">Sí.</span> Notificación multimedia, controles y audio focus</td>
+              <td><span class="no">En la app de escritorio;</span> sin servicio en segundo plano</td>
+            </tr>
+            <tr>
+              <th scope="row">Timeshift</th>
+              <td><span class="si">Sí.</span> Buffer circular de 15 MB, pausa, ±30 s y «Volver a en vivo»</td>
+              <td><span class="no">No disponible</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Sleep timer</th>
+              <td>Nativo, en el proceso de reproducción; sigue con la pantalla apagada</td>
+              <td>Temporizador dentro de la app</td>
+            </tr>
+            <tr>
+              <th scope="row">Reconexión</th>
+              <td>Backoff de 1, 2, 4, 8 y 15 s (máx. 5 reintentos); los errores HTTP 4xx no se reintentan</td>
+              <td>Backoff exponencial de 1 a 10 s</td>
+            </tr>
+            <tr>
+              <th scope="row">Formatos</th>
+              <td>MP3, AAC/AAC+, HLS y listas M3U/PLS clásicas</td>
+              <td>MP3, AAC y HLS con hls.js</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="meta">El timeshift y el sleep timer nativo son funciones de Android. En Windows, el
+        temporizador y la reconexión los gestiona la propia app.</p>
+    </section>
+
+    <!-- ===== PRIVACIDAD ===== -->
+    <section class="seccion privacidad" id="privacidad" aria-labelledby="t-privacidad">
+      <p class="kicker">Privacidad</p>
+      <h2 id="t-privacidad">Política de privacidad</h2>
+      <p class="meta"><em>Última actualización: 21 de diciembre de 2026.</em></p>
+
+      <div class="nota">
+        <p><strong>En resumen:</strong></p>
+        <ul>
+          <li><strong>Sin cuentas</strong> ni inicio de sesión.</li>
+          <li><strong>Sin publicidad, analítica ni rastreadores.</strong></li>
+          <li><strong>Sin servidor propio del desarrollador:</strong> la app habla directamente con Radio Browser,
+            con la emisora que escuchas y con un servicio de Google para comprobar si hay internet.</li>
+          <li><strong>Tus datos quedan en el dispositivo</strong> (favoritas, recientes, ajustes y caché) y se
+            borran al desinstalar la app.</li>
+        </ul>
+      </div>
+
+      <h3>1. Quién responde de esta política</h3>
+      <p><strong>Radios Chile 2027</strong> es un proyecto de <strong>scojiro</strong>, desarrollador
+        independiente. Para consultas sobre privacidad o soporte puedes escribir a
+        <a href="mailto:scojiro+mesa-ayuda@gmail.com">scojiro+mesa-ayuda@gmail.com</a> o abrir un
+        <a href="https://github.com/scojiro/radios-chile-2027/issues" target="_blank" rel="noopener noreferrer">issue en GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span></a>.
+        Esta política cubre la aplicación para Android y Windows y este sitio web.</p>
+
+      <h3>2. Qué conexiones hace la app y qué ve cada tercero</h3>
+      <p>La app no envía datos al desarrollador. Para funcionar se conecta a estos servicios externos:</p>
+      <div class="tabla-wrap" role="region" aria-label="Conexiones externas de la aplicación" tabindex="0">
+        <table>
+          <caption>Conexiones que realiza la app</caption>
+          <thead>
+            <tr><th scope="col">Servicio</th><th scope="col">Cuándo se contacta</th><th scope="col">Qué se envía</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Radio Browser<br><span class="meta">all.api.radio-browser.info</span></th>
+              <td>Al cargar o actualizar el catálogo de emisoras</td>
+              <td>La petición de emisoras chilenas, tu dirección IP y el identificador técnico
+                <code>User-Agent: RadiosChile2027/1.0</code>. Al reproducir, la app envía un aviso
+                comunitario de reproducción (<code>/json/url/&lt;uuid&gt;</code>).</td>
+            </tr>
+            <tr>
+              <th scope="row">La emisora que escuchas</th>
+              <td>Al reproducir una señal</td>
+              <td>La conexión directa al servidor público de la emisora: tu dirección IP y los datos
+                técnicos habituales de la conexión. Algunas emisoras emiten por <code>http://</code> sin cifrar.</td>
+            </tr>
+            <tr>
+              <th scope="row">connectivitycheck.gstatic.com<br><span class="meta">(Google)</span></th>
+              <td>Solo antes de sondear la salud de las emisoras</td>
+              <td>Una petición <code>GET /generate_204</code> para comprobar que hay internet real
+                (sin portales cautivos). No se envía ningún dato tuyo, solo tu IP y la petición.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Los logotipos de las emisoras pueden cargarse desde las direcciones públicas que indica Radio Browser.
+        Estos terceros tratan las conexiones según sus propias políticas de privacidad; el desarrollador no
+        controla sus servidores ni recibe la información que ellos ven.</p>
+
+      <h3>3. Datos que se guardan en el dispositivo</h3>
+      <ul>
+        <li><strong>Caché del catálogo</strong> (6 horas) y <strong>caché de salud</strong> de emisoras, para no
+          repetir descargas y sondeos.</li>
+        <li><strong>Favoritas y recientes</strong>, incluida la última emisora usada, para retomar la escucha.</li>
+        <li><strong>Ajustes</strong> de la app, como «Nivelar volumen» (desactivado por defecto).</li>
+      </ul>
+      <p>En Android se guardan en el almacenamiento privado de la aplicación (por ejemplo,
+        <code>favorites.json</code>, <code>health_cache.json</code> y las preferencias privadas
+        <code>radioschile_native</code>). En Windows se guardan en la carpeta de datos de la app,
+        <code>%APPDATA%\cl.radioschile.app\</code>. <strong>Nada de esto se envía al desarrollador ni se vende
+        a terceros.</strong></p>
+
+      <h3>4. Permisos en Android</h3>
+      <div class="tabla-wrap" role="region" aria-label="Permisos que declara la aplicación Android" tabindex="0">
+        <table>
+          <caption>Permisos declarados en Android</caption>
+          <thead>
+            <tr><th scope="col">Permiso</th><th scope="col">Para qué se usa</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>INTERNET</code></td><td>Descargar el catálogo, sondear la salud de las emisoras y reproducir las transmisiones.</td></tr>
+            <tr><td><code>FOREGROUND_SERVICE</code></td><td>Mantener la reproducción en un servicio en primer plano cuando la app no está en pantalla.</td></tr>
+            <tr><td><code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code></td><td>Declarar ante Android que ese servicio es de reproducción multimedia.</td></tr>
+            <tr><td><code>WAKE_LOCK</code></td><td>Mantener la CPU y el Wi-Fi activos mientras suena la radio, incluso con la pantalla apagada.</td></tr>
+            <tr><td><code>POST_NOTIFICACIONES</code></td><td>Mostrar la notificación multimedia con los controles de reproducción (Android 13 o superior la pide en tiempo de ejecución).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="meta">La app declara <code>usesCleartextTraffic=true</code> porque algunas emisoras públicas
+        emiten por <code>http://</code> sin cifrar. La app no añade capas propias de cifrado: si la emisora
+        ofrece HTTPS, la conexión va cifrada.</p>
+
+      <h3>5. Lo que la app no hace</h3>
+      <ul>
+        <li>No pide cuenta, correo ni contraseña, y no tiene inicio de sesión.</li>
+        <li>No incluye publicidad, analítica, informes de fallos de terceros ni rastreadores.</li>
+        <li>No graba audio ni guarda las transmisiones.</li>
+        <li>No accede a contactos, ubicación, cámara, micrófono, fotos ni archivos personales.</li>
+        <li>No vende, alquila ni comparte datos con el desarrollador.</li>
+      </ul>
+
+      <h3>6. Eliminación de datos</h3>
+      <p>En manos del desarrollador no hay datos personales tuyos que solicitar eliminar. En Android, la
+        información local se borra al <strong>desinstalar la app</strong> o al limpiar su almacenamiento desde
+        los ajustes del sistema. En Windows se borra al desinstalarla o al eliminar la carpeta
+        <code>%APPDATA%\cl.radioschile.app\</code>. La caché del catálogo también puede limpiarse desde la
+        propia app.</p>
+
+      <h3>7. Menores de edad</h3>
+      <p>La app no está dirigida a menores de edad y no recoge datos personales de ninguna persona.</p>
+
+      <h3>8. Esta página web</h3>
+      <p>Este sitio es una página estática alojada en GitHub Pages. El alojamiento lo presta GitHub, que trata
+        sus propios registros de servidor según su
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">declaración de privacidad<span class="sr-only"> (se abre en una pestaña nueva)</span></a>.
+        La página no usa cookies, analítica, publicidad, fuentes externas ni scripts de terceros. Solo guarda
+        en el almacenamiento local de tu navegador tu preferencia de tema (claro u oscuro) y no la envía a
+        ningún sitio. Los enlaces a GitHub y al correo son enlaces normales: no cargan recursos de esos sitios.</p>
+
+      <h3>9. Cambios en esta política</h3>
+      <p>Si esta política cambia, se publicará en esta misma página junto con la nueva fecha de actualización.</p>
+
+      <!-- Resumen para Play Data Safety: sin cuentas, sin publicidad ni analítica; solo conexiones a Radio Browser, emisoras y connectivitycheck.gstatic.com; datos locales; borrado al desinstalar. -->
+    </section>
+
+    <!-- ===== ESTADO Y DESCARGA ===== -->
+    <section class="seccion" id="estado" aria-labelledby="t-estado">
+      <p class="kicker">Estado y descarga</p>
+      <h2 id="t-estado">En desarrollo, con builds locales disponibles</h2>
+      <p class="intro">Radios Chile 2027 todavía no se distribuye al público en tiendas. El código fuente ya
+        está en GitHub y los builds locales de Android existen; la publicación en Google Play y los
+        instaladores para Windows están pendientes.</p>
+
+      <div class="planes">
+        <article class="plan">
+          <div class="plan-cab">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="7" y="2" width="10" height="20" rx="2.2"/><path d="M11 18h2"/></svg></span>
+            <h3>Android</h3>
+            <span class="pill pill-ok">Builds locales</span>
+          </div>
+          <p>APK <strong>release arm64 sin firmar</strong> (~9,5 MB) y build <strong>debug x86_64</strong> para
+            emulador, compilados el 21 de diciembre de 2026. Probado en una tablet Lenovo TB-X606F (Android 10)
+            y en un emulador con Android 16.</p>
+          <p class="meta">Google Play: próximamente. Por ahora son builds locales, sin descarga pública.</p>
+          <a class="boton boton-sec" href="https://github.com/scojiro/radios-chile-2027" target="_blank" rel="noopener noreferrer">
+            Ver código en GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+        </article>
+
+        <article class="plan">
+          <div class="plan-cab">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+            <h3>Windows</h3>
+            <span class="pill pill-dev">En desarrollo</span>
+          </div>
+          <p>App de escritorio con <strong>WebView2</strong>, audio HTML y hls.js. La configuración de
+            instaladores NSIS y MSI ya está en el proyecto; los instaladores públicos y la verificación final
+            del build de escritorio están pendientes.</p>
+          <p class="meta">Próximamente: instaladores para Windows.</p>
+          <a class="boton boton-sec" href="https://github.com/scojiro/radios-chile-2027" target="_blank" rel="noopener noreferrer">
+            Seguir el avance en GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+        </article>
+
+        <article class="plan">
+          <div class="plan-cab">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8z"/></svg></span>
+            <h3>Google Play</h3>
+            <span class="pill pill-dev">Próximamente</span>
+          </div>
+          <p>La ficha de <strong>Google Play</strong> aún no está publicada. Cuando la app esté disponible se
+            enlazará desde esta página y desde el repositorio.</p>
+          <p class="meta">Sin fecha confirmada.</p>
+          <a class="boton boton-sec" href="https://github.com/scojiro/radios-chile-2027" target="_blank" rel="noopener noreferrer">
+            Ver el repositorio<span class="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+        </article>
+      </div>
+
+      <details class="probado">
+        <summary>Lo que ya está probado (21 de diciembre de 2026)</summary>
+        <div class="contenido">
+          <ul>
+            <li><strong>Catálogo real:</strong> 499 emisoras cargadas desde Radio Browser en la tablet de prueba (Android 10, arm64), en línea con las más de 500 señales chilenas del directorio.</li>
+            <li><strong>Reproducción:</strong> MP3 y AAC/AAC+ en el emulador; 106.1 FM con notificación en primer plano y bitrate detectado (64 kbps) en la tablet.</li>
+            <li><strong>Timeshift:</strong> pruebas automáticas de 120 s (Bío-Bío) y 45 s (106.1) con pausas de 10 y 30 s, ±30 s y «Volver a en vivo», con desfase 0 en vivo. Buffer de 15 MB verificado.</li>
+            <li><strong>Notificación y reanudación:</strong> pausa/reanudar desde la notificación, toque real en «Volver a en vivo» y reanudación de la última emisora tras cerrar la app con <code>am kill</code>.</li>
+            <li><strong>Sleep timer nativo:</strong> armar, cancelar y vencimiento a los 8 s en un emulador con Android 16.</li>
+            <li><strong>Errores de señal:</strong> un HTTP 404 termina en error sin reintentos; un corte transitorio reintenta a 1, 2, 4, 8 y 15 s.</li>
+            <li><strong>Pruebas automáticas:</strong> 40/40 en Kotlin, 11/11 en la salud de emisoras (Rust) y <code>npm run build</code> correcto.</li>
+          </ul>
+          <h4>Pendientes antes de publicar</h4>
+          <ul>
+            <li>Prueba manual de HLS en vivo y de la salud de emisoras en segundo plano.</li>
+            <li>Escucha en pantalla bloqueada y con audífonos físicos; emisora pública real con lista M3U/PLS.</li>
+            <li>Firma del release Android (AAB), ficha y Data Safety de Google Play.</li>
+            <li>Build y verificación final de los instaladores de Windows.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section class="seccion" id="contacto" aria-labelledby="t-contacto">
+      <p class="kicker">Contacto</p>
+      <h2 id="t-contacto">Hablemos</h2>
+      <p class="intro">Para consultas sobre la app, privacidad o soporte, escribe al correo de mesa de ayuda
+        del proyecto o abre un issue en GitHub.</p>
+      <div class="contacto-rejilla">
+        <a class="contacto-caja" href="mailto:scojiro+mesa-ayuda@gmail.com">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span>
+            <strong>Correo</strong>
+            <span class="dato">scojiro+mesa-ayuda@gmail.com</span>
+            <span class="meta">Mismo canal de mesa de ayuda del proyecto</span>
+          </span>
+        </a>
+        <a class="contacto-caja" href="https://github.com/scojiro/radios-chile-2027/issues" target="_blank" rel="noopener noreferrer">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="13" r="5"/><path d="M12 8V5M9 9 7 6.5M15 9l2-2.5M7 13H3M21 13h-4M8 17l-2.5 2.5M16 17l2.5 2.5"/></svg></span>
+          <span>
+            <strong>GitHub Issues</strong>
+            <span class="dato">github.com/scojiro/radios-chile-2027/issues</span>
+            <span class="meta">Errores, ideas y sugerencias<span class="sr-only"> (se abre en una pestaña nueva)</span></span>
+          </span>
+        </a>
+      </div>
+      <div class="nota">
+        <p><strong>Sobre las emisoras:</strong> las señales, marcas y logotipos pertenecen a sus respectivos
+          titulares. Radios Chile 2027 solo reproduce transmisiones públicas en línea, no graba audio ni
+          aloja los streams. Si eres titular de una emisora y quieres corregir un dato, escríbenos.</p>
+      </div>
+      <p class="meta">Código fuente:
+        <a href="https://github.com/scojiro/radios-chile-2027" target="_blank" rel="noopener noreferrer">github.com/scojiro/radios-chile-2027<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+        · Sitio:
+        <a href="https://scojiro.github.io/radios-chile-2027-site/">scojiro.github.io/radios-chile-2027-site</a></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie-in">
+      <div>
+        <p class="pie-marca">Radios Chile 2027</p>
+        <p>© 2026 scojiro. Proyecto en desarrollo; el código fuente está publicado en
+          <a href="https://github.com/scojiro/radios-chile-2027" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span></a>.</p>
+      </div>
+      <ul class="pie-enlaces" aria-label="Enlaces del pie de página">
+        <li><a href="#funciones">Funciones</a></li>
+        <li><a href="#capturas">Capturas</a></li>
+        <li><a href="#regiones">Regiones</a></li>
+        <li><a href="#privacidad">Privacidad</a></li>
+        <li><a href="#estado">Estado</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <p class="pie-nota">Las emisoras, sus marcas y sus transmisiones pertenecen a sus respectivos titulares;
+      la app solo reproduce señales públicas en línea y no graba audio. Esta página no usa cookies, analítica
+      ni publicidad. Sitio: scojiro.github.io/radios-chile-2027-site.</p>
+  </footer>
+
+  <script>
+  (function () {
+    var raiz = document.documentElement;
+    var boton = document.getElementById('boton-tema');
+    var meta = document.querySelector('meta[name="theme-color"]');
+
+    function aplicarTema(tema, guardar) {
+      var oscuro = tema === 'oscuro';
+      if (oscuro) {
+        raiz.setAttribute('data-tema', 'oscuro');
+      } else {
+        raiz.removeAttribute('data-tema');
+      }
+      if (meta) meta.setAttribute('content', oscuro ? '#06111d' : '#0a2038');
+      if (boton) {
+        var etiqueta = oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+        boton.setAttribute('aria-label', etiqueta);
+        boton.setAttribute('title', etiqueta);
+      }
+      if (guardar) {
+        try { localStorage.setItem('tema', tema); } catch (e) {}
+      }
+    }
+
+    var actual = raiz.getAttribute('data-tema') === 'oscuro' ? 'oscuro' : 'claro';
+    aplicarTema(actual, false);
+
+    if (boton) {
+      boton.addEventListener('click', function () {
+        actual = raiz.getAttribute('data-tema') === 'oscuro' ? 'claro' : 'oscuro';
+        aplicarTema(actual, true);
+      });
+    }
+
+    /* Resalta en la navegación la sección visible */
+    var enlaces = Array.prototype.slice.call(document.querySelectorAll('.nav a.nav-link'));
+    var secciones = [];
+    enlaces.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      var destino = href.charAt(0) === '#' ? document.getElementById(href.slice(1)) : null;
+      if (destino) secciones.push(destino);
+    });
+
+    if ('IntersectionObserver' in window && secciones.length) {
+      var visibles = {};
+      var observador = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (en) { visibles[en.target.id] = en.isIntersecting; });
+        var activo = null;
+        for (var i = 0; i < secciones.length; i++) {
+          if (visibles[secciones[i].id]) { activo = secciones[i].id; break; }
+        }
+        if (!activo) return;
+        enlaces.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + activo) {
+            a.setAttribute('aria-current', 'true');
+          } else {
+            a.removeAttribute('aria-current');
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+      secciones.forEach(function (s) { observador.observe(s); });
+    }
+  })();
+  </script>
+</body>
+</html>
