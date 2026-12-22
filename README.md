@@ -26,3 +26,4 @@ Pensado para GitHub Pages en `https://scojiro.github.io/radios-chile-2027-site/`
 - El contenido está escrito para usuarios finales: evitar detalles técnicos internos (motores, protocolos, formatos, nombres de servicios) en textos visibles, metadatos y en la imagen Open Graph.
 - Las capturas y la imagen Open Graph se generaron con Pillow a partir de las capturas reales de la app.
 - Sin cookies, analítica ni recursos de terceros: solo `localStorage` para la preferencia de tema (`tema`).
+- El repositorio de la app es privado: no enlazarlo desde este sitio público; el contacto visible es el correo de mesa de ayuda.
