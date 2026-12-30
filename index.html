@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Radios Chile 2027 — Radio online chilena para Android y Windows</title>
-  <meta name="description" content="Radios Chile 2027: radio online chilena para Android y Windows. Más de 690 emisoras, 16 regiones, favoritas, pausa y temporizador.">
+  <meta name="description" content="Radios Chile 2027: radio online chilena para Android y Windows. 631 emisoras verificadas, 16 regiones, favoritas, pausa y temporizador.">
   <meta name="author" content="scojiro">
   <meta name="robots" content="index, follow">
   <meta name="color-scheme" content="light dark">
@@ -17,16 +17,16 @@
   <meta property="og:locale" content="es_CL">
   <meta property="og:site_name" content="Radios Chile 2027">
   <meta property="og:title" content="Radios Chile 2027 — Radio online chilena para Android y Windows">
-  <meta property="og:description" content="Más de 690 emisoras chilenas, mapa de 16 regiones, favoritas, pausa y retroceso, y temporizador para dormir. Para Android y Windows.">
+  <meta property="og:description" content="631 emisoras chilenas verificadas, mapa de 16 regiones, favoritas, pausa y retroceso, y temporizador para dormir. Para Android y Windows.">
   <meta property="og:url" content="https://scojiro.github.io/radios-chile-2027-site/">
   <meta property="og:image" content="https://scojiro.github.io/radios-chile-2027-site/capturas/og-radios-chile-2027.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Radios Chile 2027: más de 690 emisoras chilenas, 16 regiones, en desarrollo. Dos capturas de la app en Android.">
+  <meta property="og:image:alt" content="Radios Chile 2027: 631 emisoras verificadas chilenas, 16 regiones, en desarrollo. Dos capturas de la app en Android.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Radios Chile 2027 — Radio online chilena para Android y Windows">
-  <meta name="twitter:description" content="Más de 690 emisoras chilenas, mapa de las 16 regiones, favoritas, pausa y retroceso, y temporizador para dormir. En desarrollo; Google Play próximamente.">
+  <meta name="twitter:description" content="631 emisoras chilenas verificadas, mapa de las 16 regiones, favoritas, pausa y retroceso, y temporizador para dormir. En desarrollo; Google Play: prueba interna.">
   <meta name="twitter:image" content="https://scojiro.github.io/radios-chile-2027-site/capturas/og-radios-chile-2027.jpg">
 
   <script type="application/ld+json">
@@ -47,14 +47,14 @@
         "name": "Radios Chile 2027",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Android, Windows",
-        "softwareVersion": "1.1.0",
+        "softwareVersion": "1.1.3",
         "creativeWorkStatus": "InDevelopment",
         "url": "https://scojiro.github.io/radios-chile-2027-site/",
         "image": "https://scojiro.github.io/radios-chile-2027-site/capturas/og-radios-chile-2027.jpg",
-        "description": "App de radio online chilena para Android y Windows con más de 690 emisoras, mapa de las 16 regiones, favoritas, pausa y retroceso en Android y temporizador para dormir.",
+        "description": "App de radio online chilena para Android y Windows con 631 emisoras verificadas, mapa de las 16 regiones, favoritas, pausa y retroceso en Android y temporizador para dormir.",
         "author": { "@type": "Person", "name": "scojiro" },
         "featureList": [
-          "Más de 690 emisoras chilenas de Arica a Punta Arenas",
+          "631 emisoras chilenas verificadas de Arica a Punta Arenas",
           "Mapa de Chile y lista de las 16 regiones",
           "Búsqueda por nombre, ciudad o frecuencia",
           "Favoritas y emisoras recientes",
@@ -1081,7 +1081,10 @@
       .dial-onda span { transform: scaleY(var(--h)); }
       .tarjeta:hover, .galeria a:hover, .boton:hover, .boton-sec:hover, .contacto-caja:hover { transform: none; }
     }
-  </style>
+    .novedades-lista { display: grid; gap: 10px; padding: 0; margin: 18px 0 0; list-style: none; }
+  .novedades-lista li { background: rgba(148, 163, 184, .10); border: 1px solid rgba(148, 163, 184, .22); border-radius: 12px; padding: 12px 14px; line-height: 1.55; }
+  .novedades-lista li strong { font-weight: 700; }
+</style>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -1098,7 +1101,7 @@
         <p class="eyebrow">Reproductor de radio online chilena</p>
         <h1>Radios Chile <span class="grad">2027</span></h1>
         <p class="lema">Toda la radio chilena, de Arica a Punta Arenas.</p>
-        <p class="hero-desc">Más de 690 emisoras chilenas, mapa de las 16 regiones, favoritas,
+        <p class="hero-desc">631 emisoras chilenas verificadas, mapa de las 16 regiones, favoritas,
           pausa y retroceso, y temporizador para dormir. Para Android y Windows.</p>
         <div class="hero-cta">
           <a class="boton boton-primario" href="#funciones">
@@ -1110,7 +1113,7 @@
             Ver estado
           </a>
         </div>
-        <p class="hero-estado"><span class="punto-vivo" aria-hidden="true"></span> En desarrollo · Google Play próximamente</p>
+        <p class="hero-estado"><span class="punto-vivo" aria-hidden="true"></span> En desarrollo · Google Play: prueba interna</p>
       </div>
 
       <div class="dial" aria-hidden="true">
@@ -1163,11 +1166,26 @@
 
   <main id="contenido">
 
+    <!-- ===== NOVEDADES 1.1.3 ===== -->
+    <section class="seccion" id="novedades" aria-labelledby="t-novedades">
+      <p class="kicker">Versión 1.1.3</p>
+      <h2 id="t-novedades">Novedades de la versión 1.1.3</h2>
+      <p class="intro">Estos son los cambios de la nueva versión de Radios Chile 2027 para Android.</p>
+      <ul class="novedades-lista">
+        <li><strong>Conexión corregida en Android:</strong> las emisoras que emiten por HTTP vuelven a sonar (se corrigió la configuración de seguridad de red, network_security_config.xml, y se renovó la caché local a la versión 2).</li>
+        <li><strong>631 emisoras verificadas</strong> en las 16 regiones: nueva auditoría con descarga sostenida de audio.</li>
+        <li><strong>Corazón de favoritos en SVG</strong>, más grande y proporcionado en las listas y en el reproductor.</li>
+        <li><strong>Alarma despertador:</strong> elige la hora y tu emisora favorita; suena todos los días con AlarmManager.setAlarmClock.</li>
+        <li><strong>Volumen más parejo entre emisoras:</strong> normalización automática con LoudnessNormalizerAudioProcessor.</li>
+        <li><strong>Botón Atrás más cómodo:</strong> primero vuelve al reproductor o a la pantalla principal y solo otro Atrás sale de la app.</li>
+      </ul>
+    </section>
+
     <!-- ===== FUNCIONES ===== -->
     <section class="seccion" id="funciones" aria-labelledby="t-funciones">
       <p class="kicker">Funcionalidades</p>
       <h2 id="t-funciones">Toda la radio chilena, más fácil de escuchar</h2>
-      <p class="intro">Radios Chile 2027 reúne más de 690 emisoras chilenas en una sola app. Elige tu
+      <p class="intro">Radios Chile 2027 reúne 631 emisoras verificadas chilenas en una sola app. Elige tu
         región, busca tu radio de siempre o descubre una nueva, y escúchala en tu celular, tablet o
         computador con un diseño pensado para acompañarte.</p>
 
@@ -1177,7 +1195,7 @@
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"/></svg></span>
           </div>
           <h3>Toda la radio chilena</h3>
-          <p>Más de 690 emisoras de Arica a Punta Arenas: radios nacionales, regionales y locales
+          <p>631 emisoras verificadas de Arica a Punta Arenas: radios nacionales, regionales y locales
             en un solo lugar, con la lista actualizada para que encuentres las que están al aire.</p>
         </article>
 
@@ -1492,9 +1510,9 @@
             <span class="pill pill-ok">Versión local</span>
           </div>
           <p>Ya hay una versión de prueba para Android. Funciona en una tablet Lenovo con Android 10, en un
-            Motorola con Android 14 y en un emulador con Android 16, y se está preparando su publicación en
-            Google Play.</p>
-          <p class="meta">Google Play: próximamente. Por ahora es una versión local, sin descarga pública.</p>
+            Motorola con Android 14, en un Samsung Galaxy S24 FE y en un emulador con Android 16, publicada
+            en la prueba interna de Google Play.</p>
+          <p class="meta">Google Play: prueba interna · versión 1.1.3. Sin descarga pública por ahora.</p>
         </article>
 
         <article class="plan">
@@ -1512,11 +1530,11 @@
           <div class="plan-cab">
             <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8z"/></svg></span>
             <h3>Google Play</h3>
-            <span class="pill pill-dev">Próximamente</span>
+            <span class="pill pill-ok">Prueba interna</span>
           </div>
-          <p>La ficha de <strong>Google Play</strong> aún no está publicada. Cuando la app esté disponible se
-            enlazará desde esta página.</p>
-          <p class="meta">Sin fecha confirmada.</p>
+          <p>La app ya está en <strong>Prueba interna de Google Play</strong> (acceso por invitación para
+            testers). El acceso público y la ficha pública aún no están disponibles.</p>
+          <p class="meta">Prueba interna · versión 1.1.3.</p>
         </article>
       </div>
 
@@ -1524,7 +1542,7 @@
         <summary>Lo que ya está probado (22 de diciembre de 2026)</summary>
         <div class="contenido">
           <ul>
-            <li><strong>Emisoras reales:</strong> la app cargó 499 radios chilenas en la tablet de prueba (Android 10), en línea con las más de 690 disponibles.</li>
+            <li><strong>Emisoras reales:</strong> la app cargó 499 radios chilenas en la tablet de prueba (Android 10), en línea con las 631 emisoras verificadas disponibles.</li>
             <li><strong>Reproducción en vivo:</strong> 106.1 FM suena con su notificación y controles; también se probaron otras radios.</li>
             <li><strong>Pausa y retroceso:</strong> pausas de 10 y 30 segundos, retroceder y adelantar 30 segundos y «Volver a en vivo» funcionan como se espera.</li>
             <li><strong>Controles desde la notificación:</strong> pausar, reanudar y volver a en vivo funcionan; si cierras la app y das Play desde los audífonos o la notificación, retoma la última emisora.</li>
